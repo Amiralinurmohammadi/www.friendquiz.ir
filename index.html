@@ -386,6 +386,83 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
 }
 @media(prefers-reduced-motion:reduce){.faq-answer{animation:none}}
 
+
+
+/* Consistent button layout */
+.toolbar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:10px 12px;
+  margin:0 auto 18px;
+  width:fit-content;
+  max-width:100%;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  box-shadow:0 8px 22px rgba(80,20,50,.06);
+}
+.toolbar .tool{
+  width:46px;
+  min-width:46px;
+  height:44px;
+  padding:8px;
+  display:inline-grid;
+  place-items:center;
+}
+.actions{
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:12px;
+  width:100%;
+  margin-top:20px;
+}
+.actions .btn{
+  flex:1 1 190px;
+  max-width:280px;
+  min-width:0;
+}
+.daily-challenge .daily-top{
+  align-items:center;
+  gap:12px;
+}
+.daily-challenge .daily-top:nth-of-type(2){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(190px,auto);
+  align-items:center;
+}
+#dailyStartBtn{
+  min-width:190px;
+  white-space:normal;
+}
+.next-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+}
+.next-row .btn{min-width:170px}
+.certificate-actions{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  align-items:stretch;
+  gap:10px;
+}
+.certificate-actions .btn{width:100%;max-width:none}
+@media(max-width:600px){
+  .toolbar{width:100%;justify-content:center;gap:8px;margin-bottom:14px}
+  .actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .actions .btn{width:100%;max-width:none}
+  .daily-challenge .daily-top:nth-of-type(2){grid-template-columns:1fr}
+  #dailyStartBtn{width:100%;min-width:0}
+  .next-row{grid-template-columns:1fr}
+  .next-row .btn{width:100%;min-width:0}
+  .certificate-actions{grid-template-columns:1fr}
+}
 </style>
 </head>
 
