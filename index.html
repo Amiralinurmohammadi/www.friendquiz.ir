@@ -149,8 +149,6 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 @media(max-width:560px){.seo-content{padding:17px}.seo-nav{gap:8px}.seo-nav a{font-size:13px}}
 
 </style>
-
-
 </head>
 
 <body>
@@ -1049,31 +1047,5 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
 })();
 </script>
-
-<button id="takbirButton" type="button">الله اکبر ✨</button>
-<div id="takbirMessage" role="status" aria-live="polite">الله اکبر</div>
-<script>
-(() => {
-  const button = document.getElementById("takbirButton");
-  const message = document.getElementById("takbirMessage");
-  if (!button || !message) return;
-  button.addEventListener("click", () => {
-    if (button.dataset.used) return;
-    button.dataset.used = "true";
-    message.classList.add("show");
-    const symbols = ["✨","⭐","💖","🌟","✦","🎉","💫","🌸"];
-    for (let i = 0; i < 22; i++) {
-      const spark = document.createElement("span");
-      spark.className = "takbir-spark";
-      spark.textContent = symbols[i % symbols.length];
-      spark.style.setProperty("--sx", (window.innerWidth / 2) + "px");
-      spark.style.setProperty("--sy", "52px");
-      spark.style.setProperty("--ss", (16 + Math.random() * 18) + "px");
-      spark.style.setProperty("--tx", (Math.random() * 300 - 150) + "px");
-      spark.style.setProperty("--ty", (Math.random() * -210 - 35) + "px");
-      document.body.appendChild(spark);
-      spark.addEventListener("animationend", () => spark.remove(), {once:true});
-    }
-    button.classList.add("gone");
-    window.setTimeout(() => message.classList.remove("show"), 1800);
-    window.setTimeout(() => button
+</body>
+</html>
