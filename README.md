@@ -1,1 +1,1 @@
-# www.friendquiz.ir
+#friendquiz.ir
