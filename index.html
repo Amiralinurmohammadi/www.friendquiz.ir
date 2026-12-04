@@ -150,18 +150,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 
 </style>
 
-<style>
-/* Playful one-shot sparkle button */
-#takbirButton{position:fixed;z-index:60;left:18px;bottom:18px;border:0;border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#ff4f91,#d92f70);color:#fff;font-weight:900;box-shadow:0 8px 24px rgba(180,35,95,.28);cursor:pointer;transition:transform .18s,opacity .25s}
-#takbirButton:hover{transform:translateY(-3px) scale(1.03)}
-#takbirButton:focus-visible{outline:3px solid var(--text);outline-offset:4px}
-#takbirButton.gone{opacity:0;transform:scale(.2);pointer-events:none}
-.takbir-spark{position:fixed;z-index:59;left:var(--sx);bottom:var(--sy);font-size:var(--ss);pointer-events:none;animation:takbirBurst .9s ease-out forwards}
-@keyframes takbirBurst{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.5) rotate(240deg)}}
-#takbirMessage{position:fixed;z-index:61;left:50%;bottom:82px;transform:translateX(-50%);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:12px 18px;font-weight:900;box-shadow:var(--shadow);opacity:0;transition:opacity .2s;pointer-events:none}
-#takbirMessage.show{opacity:1}
-@media(prefers-reduced-motion:reduce){.takbir-spark{animation:none;opacity:0}#takbirButton{transition:none}}
-</style>
+
 </head>
 
 <body>
@@ -1087,9 +1076,4 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
     }
     button.classList.add("gone");
     window.setTimeout(() => message.classList.remove("show"), 1800);
-    window.setTimeout(() => button.remove(), 350);
-  }, {once:true});
-})();
-</script>
-</body>
-</html>
+    window.setTimeout(() => button
