@@ -265,6 +265,127 @@ button:active{transform:scale(.985)}
   .feature{padding:13px}
 }
 
+
+/* Premium visual refresh v2 */
+:root{
+ --shadow:0 28px 80px rgba(173,32,91,.18);
+ --radius:30px;
+}
+body{
+ background:
+  radial-gradient(circle at 8% 8%,rgba(255,255,255,.95) 0 2%,transparent 24%),
+  radial-gradient(ellipse at 92% 20%,rgba(255,79,145,.19),transparent 30%),
+  radial-gradient(ellipse at 10% 88%,rgba(255,167,202,.22),transparent 28%),
+  linear-gradient(135deg,#ffe4ef 0%,var(--bg) 42%,#fff 100%);
+ background-attachment:fixed;
+}
+[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,79,145,.17),transparent 28%),
+  radial-gradient(ellipse at 92% 80%,rgba(135,65,112,.18),transparent 30%),
+  linear-gradient(135deg,#21121b,#1a1117 55%,#2b1722);
+}
+.app{padding-top:32px;padding-bottom:58px}
+.container{width:min(900px,100%)}
+.brand{margin:12px 0 30px}
+.brand-heart{
+ width:92px;height:92px;font-size:45px;
+ background:linear-gradient(145deg,#fff,#ffe2ed);
+ border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 18px 42px rgba(217,47,112,.23),inset 0 2px 4px #fff;
+}
+[data-theme="dark"] .brand-heart{background:linear-gradient(145deg,#422538,#2b1b26);border-color:#654052}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1px;text-shadow:0 5px 25px rgba(217,47,112,.12)}
+.subtitle{font-size:16px}
+.toolbar{gap:11px;margin-bottom:18px}
+.tool{min-width:46px;min-height:46px;border-radius:16px;font-size:17px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);box-shadow:0 8px 22px rgba(110,25,65,.08)}
+[data-theme="dark"] .tool{background:rgba(41,27,35,.9)}
+.card{
+ border:1px solid rgba(255,255,255,.88);
+ border-radius:30px;
+ padding:clamp(22px,4vw,40px);
+ background:rgba(255,255,255,.88);
+ box-shadow:0 28px 80px rgba(155,35,85,.13),0 4px 14px rgba(155,35,85,.05),inset 0 1px 0 #fff;
+ backdrop-filter:blur(18px);
+}
+[data-theme="dark"] .card{background:rgba(41,27,35,.94);border-color:#57394a;box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)}
+.intro h2{font-size:clamp(27px,4vw,35px);margin-top:18px}
+.intro p{font-size:15px;line-height:2.05}
+.badge{padding:9px 17px;font-size:13px;box-shadow:inset 0 0 0 1px rgba(217,47,112,.12)}
+.features{gap:13px;margin:26px 0}
+.feature{border-radius:22px;padding:20px 14px;background:linear-gradient(145deg,var(--pink-soft),rgba(255,255,255,.68));border-color:rgba(235,160,190,.48);box-shadow:0 9px 24px rgba(140,30,75,.055)}
+[data-theme="dark"] .feature{background:linear-gradient(145deg,#4a2637,#30202a);border-color:#604052}
+.feature strong{font-size:15px}
+.daily-challenge{border-radius:25px;padding:22px;background:linear-gradient(135deg,var(--pink-soft),var(--card) 78%);box-shadow:0 12px 30px rgba(150,35,85,.08);border-color:rgba(235,160,190,.55)}
+.btn{min-height:51px;border-radius:17px;padding:14px 24px;font-size:15px;box-shadow:0 9px 22px rgba(90,20,50,.1)}
+.primary{background:linear-gradient(120deg,#ff78ad,#f13e86 55%,#c92366);box-shadow:0 12px 27px rgba(217,47,112,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.primary:hover{box-shadow:0 16px 34px rgba(217,47,112,.34)}
+.secondary{background:var(--card);border:1px solid var(--border)}
+.option{min-height:88px;border-radius:22px;padding:16px 18px;box-shadow:0 8px 20px rgba(80,20,50,.045)}
+.option:hover:not(:disabled){background:linear-gradient(145deg,var(--card),var(--pink-soft));box-shadow:0 14px 28px rgba(217,47,112,.12)}
+.letter{width:39px;height:39px;border-radius:13px}
+.progress-track{height:13px;box-shadow:inset 0 2px 4px rgba(80,20,50,.1)}
+.progress-fill{box-shadow:0 0 15px rgba(217,47,112,.35)}
+.score-box{border-radius:24px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.seo-nav{
+ border:1px solid rgba(235,160,190,.55);border-radius:20px;padding:15px;
+ background:rgba(255,255,255,.8);backdrop-filter:blur(14px);
+ box-shadow:0 12px 28px rgba(120,25,70,.07);
+}
+[data-theme="dark"] .seo-nav{background:rgba(41,27,35,.9)}
+.seo-nav a{padding:8px 12px;border-radius:12px;transition:background .18s,transform .18s}
+.seo-nav a:hover{background:var(--pink-soft);transform:translateY(-2px);text-decoration:none}
+.seo-content{
+ border-radius:25px;padding:clamp(20px,4vw,32px);
+ background:rgba(255,255,255,.9);border:1px solid rgba(235,160,190,.5);
+ box-shadow:0 16px 38px rgba(120,25,70,.07);line-height:2.1;
+}
+[data-theme="dark"] .seo-content{background:rgba(41,27,35,.94);border-color:#57394a}
+.seo-content h3{font-size:clamp(21px,3vw,26px);margin-bottom:16px}
+.seo-content h3:after{content:"";display:block;width:58px;height:4px;margin-top:10px;border-radius:9px;background:linear-gradient(90deg,var(--pink),#ffc1d8)}
+.faq-item{
+ margin:12px 0;border:1px solid var(--border);border-radius:18px;
+ background:var(--card);overflow:hidden;
+ box-shadow:0 6px 18px rgba(110,25,65,.045);
+ transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.faq-item[open]{border-color:var(--pink);box-shadow:0 12px 28px rgba(217,47,112,.11)}
+.faq-item summary{
+ list-style:none;cursor:pointer;position:relative;
+ padding:18px 54px 18px 18px;font-size:15px;font-weight:900;
+ color:var(--text);line-height:1.9;user-select:none;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:before{
+ content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);
+ display:grid;place-items:center;width:27px;height:27px;border-radius:9px;
+ background:var(--pink-soft);color:var(--pink-dark);font-size:21px;font-weight:700;
+ transition:transform .2s,background .2s;
+}
+html[dir="ltr"] .faq-item summary{padding:18px 18px 18px 54px}
+html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
+.faq-item[open] summary{color:var(--pink-dark);background:linear-gradient(90deg,transparent,var(--pink-soft))}
+.faq-item[open] summary:before{content:"−";transform:translateY(-50%) rotate(180deg);background:var(--pink);color:#fff}
+.faq-answer{padding:0 20px 18px;animation:faqReveal .22s ease}
+.faq-answer p{margin:0;color:var(--muted);font-size:14px;line-height:2.15}
+@keyframes faqReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.faq-item summary:focus-visible{outline:3px solid var(--pink);outline-offset:-3px;border-radius:16px}
+.footer{padding:12px}
+@media(min-width:900px){.app{padding-top:38px}.container{width:min(900px,calc(100vw - 72px))}.card{padding:40px}}
+@media(max-width:600px){
+ .app{padding:13px 11px 32px}
+ .brand{margin:8px 0 20px}
+ .brand-heart{width:72px;height:72px;font-size:36px}
+ .card{border-radius:24px;padding:19px}
+ .features{gap:9px}
+ .feature{padding:15px}
+ .daily-challenge{padding:17px;border-radius:21px}
+ .option{min-height:72px;border-radius:18px}
+ .seo-content{padding:19px;border-radius:21px}
+ .faq-item summary{padding-top:15px;padding-bottom:15px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.faq-answer{animation:none}}
+
 </style>
 </head>
 
@@ -387,14 +508,10 @@ button:active{transform:scale(.985)}
 
   <section id="friendquiz-faq" class="seo-content" aria-labelledby="faq-title">
     <h3 id="faq-title">سؤالات متداول فرند کوییز</h3>
-    <h4>آیا استفاده از فرند کوییز رایگان است؟</h4>
-    <p>بله؛ استفاده از فرند کوییز در همین صفحه رایگان است و برای شروع نیازی به پرداخت هزینه ندارید. برای اجرای آزمون، فقط صفحه را در مرورگر باز کنید و زبان دلخواهتان را انتخاب کنید. پرسش‌ها و نمایش نتیجه در همان صفحه انجام می‌شوند. همچنین برای استفاده معمول، لازم نیست حساب کاربری بسازید یا برنامه جداگانه‌ای نصب کنید. می‌توانید هر زمان دوباره به صفحه برگردید و آزمون را تکرار کنید.</p>
-    <h4>آیا آزمون در گوشی موبایل کار می‌کند؟</h4>
-    <p>بله؛ طراحی صفحه واکنش‌گراست و با اندازه‌های مختلف نمایشگر سازگاری دارد. می‌توانید آزمون را با مرورگر تلفن همراه، تبلت یا رایانه اجرا کنید. دکمه‌ها و گزینه‌های پاسخ برای لمس و کلیک در نظر گرفته شده‌اند. در تلفن همراه، صفحه به شکل ستونی نمایش داده می‌شود تا خواندن پرسش‌ها و انتخاب پاسخ‌ها ساده‌تر باشد. برای تجربه بهتر، از نسخه به‌روز مرورگر استفاده کنید.</p>
-    <h4>آیا می‌توان زبان آزمون را تغییر داد؟</h4>
-    <p>بله؛ فرند کوییز در حال حاضر از سه زبان فارسی، انگلیسی و آلمانی پشتیبانی می‌کند. برای تغییر زبان، دکمه انتخاب زبان را در نوار بالای صفحه بزنید. سپس زبان موردنظرتان را از پنجره نمایش‌داده‌شده انتخاب کنید. متن‌های اصلی آزمون با زبان انتخابی نمایش داده می‌شوند. هر زمان هم می‌توانید دوباره به این بخش برگردید و زبان را تغییر دهید. این تغییر بدون بارگذاری دوباره صفحه انجام می‌شود.</p>
-    <h4>نتیجه آزمون چه چیزی را نشان می‌دهد؟</h4>
-    <p>در پایان آزمون، تعداد پاسخ‌های درست و امتیاز نهایی شما نمایش داده می‌شود. خلاصه انتخاب‌ها نیز کمک می‌کند پاسخ‌های خود را با جواب درست مقایسه کنید. نتیجه برای گفت‌وگو و سرگرمی میان دوستان طراحی شده است. این امتیاز، شناخت واقعی افراد را به‌طور قطعی اندازه‌گیری نمی‌کند. همچنین آزمون ابزار علمی، روان‌شناختی یا سنجش شخصیت نیست و نباید به‌عنوان ارزیابی تخصصی در نظر گرفته شود.</p>
+    <details class="faq-item"><summary>آیا استفاده از فرند کوییز رایگان است؟</summary><div class="faq-answer"><p>بله؛ استفاده از فرند کوییز در همین صفحه رایگان است و برای شروع نیازی به پرداخت هزینه ندارید. برای اجرای آزمون، فقط صفحه را در مرورگر باز کنید و زبان دلخواهتان را انتخاب کنید. پرسش‌ها و نمایش نتیجه در همان صفحه انجام می‌شوند. همچنین برای استفاده معمول، لازم نیست حساب کاربری بسازید یا برنامه جداگانه‌ای نصب کنید. می‌توانید هر زمان دوباره به صفحه برگردید و آزمون را تکرار کنید.</p></div></details>
+    <details class="faq-item"><summary>آیا آزمون در گوشی موبایل کار می‌کند؟</summary><div class="faq-answer"><p>بله؛ طراحی صفحه واکنش‌گراست و با اندازه‌های مختلف نمایشگر سازگاری دارد. می‌توانید آزمون را با مرورگر تلفن همراه، تبلت یا رایانه اجرا کنید. دکمه‌ها و گزینه‌های پاسخ برای لمس و کلیک در نظر گرفته شده‌اند. در تلفن همراه، صفحه به شکل ستونی نمایش داده می‌شود تا خواندن پرسش‌ها و انتخاب پاسخ‌ها ساده‌تر باشد. برای تجربه بهتر، از نسخه به‌روز مرورگر استفاده کنید.</p></div></details>
+    <details class="faq-item"><summary>آیا می‌توان زبان آزمون را تغییر داد؟</summary><div class="faq-answer"><p>بله؛ فرند کوییز در حال حاضر از سه زبان فارسی، انگلیسی و آلمانی پشتیبانی می‌کند. برای تغییر زبان، دکمه انتخاب زبان را در نوار بالای صفحه بزنید. سپس زبان موردنظرتان را از پنجره نمایش‌داده‌شده انتخاب کنید. متن‌های اصلی آزمون با زبان انتخابی نمایش داده می‌شوند. هر زمان هم می‌توانید دوباره به این بخش برگردید و زبان را تغییر دهید. این تغییر بدون بارگذاری دوباره صفحه انجام می‌شود.</p></div></details>
+    <details class="faq-item"><summary>نتیجه آزمون چه چیزی را نشان می‌دهد؟</summary><div class="faq-answer"><p>در پایان آزمون، تعداد پاسخ‌های درست و امتیاز نهایی شما نمایش داده می‌شود. خلاصه انتخاب‌ها نیز کمک می‌کند پاسخ‌های خود را با جواب درست مقایسه کنید. نتیجه برای گفت‌وگو و سرگرمی میان دوستان طراحی شده است. این امتیاز، شناخت واقعی افراد را به‌طور قطعی اندازه‌گیری نمی‌کند. همچنین آزمون ابزار علمی، روان‌شناختی یا سنجش شخصیت نیست و نباید به‌عنوان ارزیابی تخصصی در نظر گرفته شود.</p></div></details>
   </section>
 </div></main>
 
