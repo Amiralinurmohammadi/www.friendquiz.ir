@@ -7,6 +7,8 @@
 <meta name="description" content="با آزمون سرگرم‌کننده فرند کوییز (FriendQuiz) میزان شناخت خود از دوستانتان را بسنجید؛ یک تست دوستانه با سوال‌های جذاب، نتیجه قابل اشتراک‌گذاری و پشتیبانی از فارسی، انگلیسی و آلمانی." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://friendquiz.ir/" />
+<link rel="alternate" hreflang="fa" href="https://friendquiz.ir/" />
+<link rel="alternate" hreflang="x-default" href="https://friendquiz.ir/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fa_IR" />
 <meta property="og:site_name" content="FriendQuiz" />
@@ -134,6 +136,18 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 .btn:focus-visible,.tool:focus-visible,.option:focus-visible,.lang-btn:focus-visible,.footer a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media(max-width:600px){.card{padding:18px}.options,.interest-list,.features{grid-template-columns:1fr}.option{min-height:68px}.brand-heart{width:62px;height:62px;font-size:31px}.question-title{font-size:23px}.next-row{align-items:stretch;flex-direction:column}.next-row .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.seo-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px 0 14px;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.seo-nav a,.seo-content a{color:var(--pink-dark);font-weight:800;text-decoration:none}
+.seo-nav a:hover,.seo-content a:hover{text-decoration:underline}
+.seo-content{margin:14px 0;padding:22px 24px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);line-height:2}
+.seo-content h3{font-size:21px;margin:0 0 10px;color:var(--text)}
+.seo-content h4{font-size:16px;margin:16px 0 4px;color:var(--pink-dark)}
+.seo-content p{margin:8px 0;color:var(--muted)}
+.seo-content ol{padding-inline-start:24px;color:var(--muted)}
+.seo-content li{padding:3px 0}
+@media(max-width:560px){.seo-content{padding:17px}.seo-nav{gap:8px}.seo-nav a{font-size:13px}}
+
 </style>
 </head>
 
@@ -210,8 +224,42 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   <div class="footer">
     <span data-i18n="footer"></span>
     <a href="https://t.me/Amirali_Nurmohammadi" target="_blank" rel="noopener noreferrer" dir="ltr">@Amirali_Nurmohammadi</a>
-    
   </div>
+
+  <nav class="seo-nav" aria-label="راهنمای بخش‌های فرند کوییز">
+    <a href="#about-friendquiz">درباره فرند کوییز</a>
+    <a href="#how-to-play">روش استفاده</a>
+    <a href="#friendquiz-faq">سؤالات متداول</a>
+  </nav>
+
+  <section id="about-friendquiz" class="seo-content" aria-labelledby="about-title">
+    <h3 id="about-title">فرند کوییز چیست؟</h3>
+    <p>فرند کوییز یک آزمون آنلاین و سرگرم‌کننده برای سنجش میزان شناخت شما از علایق دوستانتان است. با پاسخ دادن به چند پرسش کوتاه درباره موضوعاتی مثل غذای مورد علاقه، موسیقی، سرگرمی، سفر و انتخاب‌های روزمره، می‌توانید ببینید چقدر سلیقه دوستتان را می‌شناسید. این آزمون برای ایجاد یک گفت‌وگوی دوستانه و گذراندن وقت در کنار دوستان طراحی شده است.</p>
+    <p>استفاده از آزمون شناخت دوستان رایگان و ساده است و به نصب برنامه نیاز ندارد. صفحه برای نمایش در تلفن همراه و رایانه طراحی شده و می‌توانید زبان فارسی، انگلیسی یا آلمانی را از بخش انتخاب زبان تغییر دهید. در پایان آزمون نیز نتیجه و پاسخ‌ها نمایش داده می‌شود تا بتوانید آن را با دوستانتان به اشتراک بگذارید.</p>
+  </section>
+
+  <section id="how-to-play" class="seo-content" aria-labelledby="how-title">
+    <h3 id="how-title">چطور از آزمون شناخت دوستان استفاده کنیم؟</h3>
+    <ol>
+      <li>زبان دلخواهتان را از پنجره انتخاب زبان مشخص کنید.</li>
+      <li>روی دکمه شروع کوییز بزنید تا پرسش‌ها نمایش داده شوند.</li>
+      <li>برای هر پرسش، گزینه‌ای را انتخاب کنید که فکر می‌کنید با سلیقه دوستتان هماهنگ است.</li>
+      <li>در پایان، نتیجه و خلاصه پاسخ‌هایتان را ببینید و در صورت تمایل دوباره آزمون را انجام دهید.</li>
+    </ol>
+    <p>برای شروع، به <a href="#intro">بخش شروع آزمون</a> برگردید. همچنین می‌توانید از <a href="#friendquiz-faq">پاسخ سؤالات متداول</a> درباره امکانات کوییز بیشتر بدانید.</p>
+  </section>
+
+  <section id="friendquiz-faq" class="seo-content" aria-labelledby="faq-title">
+    <h3 id="faq-title">سؤالات متداول فرند کوییز</h3>
+    <h4>آیا استفاده از فرند کوییز رایگان است؟</h4>
+    <p>بله؛ می‌توانید آزمون موجود در این صفحه را بدون نصب برنامه و به‌صورت آنلاین انجام دهید.</p>
+    <h4>آیا آزمون در گوشی موبایل کار می‌کند؟</h4>
+    <p>بله؛ چیدمان صفحه واکنش‌گراست و برای استفاده در تلفن همراه، تبلت و رایانه طراحی شده است.</p>
+    <h4>آیا می‌توان زبان آزمون را تغییر داد؟</h4>
+    <p>بله؛ در حال حاضر امکان انتخاب فارسی، انگلیسی و آلمانی از دکمه زبان در بالای صفحه وجود دارد.</p>
+    <h4>نتیجه آزمون چه چیزی را نشان می‌دهد؟</h4>
+    <p>پس از پاسخ به پرسش‌ها، امتیاز و خلاصه انتخاب‌ها نمایش داده می‌شود. این آزمون یک سرگرمی دوستانه است و ارزیابی علمی یا روان‌شناختی محسوب نمی‌شود.</p>
+  </section>
 </div></main>
 
 <div id="toast" class="toast" role="status"></div>
