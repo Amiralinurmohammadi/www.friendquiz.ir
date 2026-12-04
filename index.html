@@ -149,6 +149,19 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 @media(max-width:560px){.seo-content{padding:17px}.seo-nav{gap:8px}.seo-nav a{font-size:13px}}
 
 </style>
+
+<style>
+/* Playful one-shot sparkle button */
+#takbirButton{position:fixed;z-index:60;left:18px;bottom:18px;border:0;border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#ff4f91,#d92f70);color:#fff;font-weight:900;box-shadow:0 8px 24px rgba(180,35,95,.28);cursor:pointer;transition:transform .18s,opacity .25s}
+#takbirButton:hover{transform:translateY(-3px) scale(1.03)}
+#takbirButton:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+#takbirButton.gone{opacity:0;transform:scale(.2);pointer-events:none}
+.takbir-spark{position:fixed;z-index:59;left:var(--sx);bottom:var(--sy);font-size:var(--ss);pointer-events:none;animation:takbirBurst .9s ease-out forwards}
+@keyframes takbirBurst{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.5) rotate(240deg)}}
+#takbirMessage{position:fixed;z-index:61;left:50%;bottom:82px;transform:translateX(-50%);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:12px 18px;font-weight:900;box-shadow:var(--shadow);opacity:0;transition:opacity .2s;pointer-events:none}
+#takbirMessage.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.takbir-spark{animation:none;opacity:0}#takbirButton{transition:none}}
+</style>
 </head>
 
 <body>
@@ -1045,6 +1058,37 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   updateSoundBtn();
 
   if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
+})();
+</script>
+
+<button id="takbirButton" type="button">الله اکبر ✨</button>
+<div id="takbirMessage" role="status" aria-live="polite">الله اکبر</div>
+<script>
+(() => {
+  const button = document.getElementById("takbirButton");
+  const message = document.getElementById("takbirMessage");
+  if (!button || !message) return;
+  button.addEventListener("click", () => {
+    if (button.dataset.used) return;
+    button.dataset.used = "true";
+    message.classList.add("show");
+    const symbols = ["✨","⭐","💖","🌟","✦","🎉","💫","🌸"];
+    for (let i = 0; i < 22; i++) {
+      const spark = document.createElement("span");
+      spark.className = "takbir-spark";
+      spark.textContent = symbols[i % symbols.length];
+      spark.style.setProperty("--sx", (window.innerWidth / 2) + "px");
+      spark.style.setProperty("--sy", "52px");
+      spark.style.setProperty("--ss", (16 + Math.random() * 18) + "px");
+      spark.style.setProperty("--tx", (Math.random() * 300 - 150) + "px");
+      spark.style.setProperty("--ty", (Math.random() * -210 - 35) + "px");
+      document.body.appendChild(spark);
+      spark.addEventListener("animationend", () => spark.remove(), {once:true});
+    }
+    button.classList.add("gone");
+    window.setTimeout(() => message.classList.remove("show"), 1800);
+    window.setTimeout(() => button.remove(), 350);
+  }, {once:true});
 })();
 </script>
 </body>
