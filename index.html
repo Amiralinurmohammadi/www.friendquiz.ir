@@ -4,8 +4,31 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#ff4f91" />
-<meta name="description" content="" />
-<title>Friend Interest Quiz</title>
+<meta name="description" content="با آزمون سرگرم‌کننده فرند کوییز (FriendQuiz) میزان شناخت خود از دوستانتان را بسنجید؛ یک تست دوستانه با سوال‌های جذاب، نتیجه قابل اشتراک‌گذاری و پشتیبانی از فارسی، انگلیسی و آلمانی." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://friendquiz.ir/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="FriendQuiz" />
+<meta property="og:title" content="فرند کوییز | آزمون شناخت دوستان" />
+<meta property="og:description" content="با یک آزمون سرگرم‌کننده بسنجید چقدر دوستانتان را می‌شناسید؛ به فارسی، انگلیسی و آلمانی." />
+<meta property="og:url" content="https://friendquiz.ir/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="فرند کوییز | آزمون شناخت دوستان" />
+<meta name="twitter:description" content="یک آزمون دوستانه و سرگرم‌کننده برای سنجش میزان شناخت از دوستان." />
+<title>فرند کوییز | آزمون شناخت دوستان و تست دوستی آنلاین</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "FriendQuiz",
+  "alternateName": "فرند کوییز",
+  "url": "https://friendquiz.ir/",
+  "inLanguage": ["fa", "en", "de"],
+  "description": "آزمون سرگرم‌کننده برای سنجش میزان شناخت از دوستان با پشتیبانی از فارسی، انگلیسی و آلمانی."
+}
+</script>
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
 <style>
 :root{--pink:#ff4f91;--pink-dark:#d92f70;--pink-soft:#ffe0ec;--bg:#fff3f8;--card:#fff;--text:#321b28;--muted:#755467;--green:#18a957;--green-soft:#dcf8e8;--red:#e53935;--red-soft:#ffe1e1;--border:#f2cddd;--shadow:0 18px 55px rgba(180,35,95,.15);--radius:24px}
@@ -76,7 +99,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 .footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;margin-top:14px}
 .footer a{color:var(--pink-dark);font-weight:800;text-decoration:none;unicode-bidi:isolate}
 .footer a:hover{text-decoration:underline}
-.coming-soon-btn{margin-inline-start:8px;padding:7px 12px;font-size:12px}
+
 .tool.off{opacity:.45}
 .timer-text{font-weight:900;font-variant-numeric:tabular-nums}
 .timer-text.low{color:var(--red)}
@@ -179,7 +202,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   <div class="footer">
     <span data-i18n="footer"></span>
     <a href="https://t.me/Amirali_Nurmohammadi" target="_blank" rel="noopener noreferrer" dir="ltr">@Amirali_Nurmohammadi</a>
-    <button id="comingSoonBtn" class="tool coming-soon-btn" type="button">امکانات جدید</button>
+    
   </div>
 </div></main>
 
@@ -897,7 +920,6 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", startQuiz);
-  $("comingSoonBtn").addEventListener("click", () => toast("به‌زودی"));
   $("nextBtn").addEventListener("click", nextQuestion);
   $("shareBtn").addEventListener("click", shareResult);
   $("restartBtn").addEventListener("click", startQuiz);
