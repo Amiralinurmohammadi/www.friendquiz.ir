@@ -157,6 +157,13 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 .certificate-preview.visible{display:block}
 .certificate-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 
+
+.daily-challenge{margin:16px 0 0;padding:18px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--pink-soft),var(--card));text-align:start}
+.daily-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.daily-challenge h3{margin:0;font-size:19px}.daily-date{font-size:12px;color:var(--muted);font-weight:800}
+.daily-challenge p{margin:8px 0 14px;color:var(--muted);font-size:13px;line-height:1.8}
+.daily-status{font-size:12px;font-weight:800;color:var(--pink-dark);margin-top:10px;min-height:18px}
+.daily-tag{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--card);color:var(--pink-dark);font-size:12px;font-weight:900}
 </style>
 </head>
 
@@ -197,6 +204,12 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
       <div class="feature"><strong data-i18n="feature2"></strong><span data-i18n="feature2sub"></span></div>
       <div class="feature"><strong data-i18n="feature3"></strong><span data-i18n="feature3sub"></span></div>
     </div>
+    <section class="daily-challenge" aria-labelledby="dailyTitle">
+      <div class="daily-top"><h3 id="dailyTitle">📅 چالش روزانه فرند کوییز</h3><span class="daily-tag" id="dailyQuestionCount">۵ سؤال روزانه</span></div>
+      <p id="dailyDescription">هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.</p>
+      <div class="daily-top"><span class="daily-date" id="dailyDate"></span><button id="dailyStartBtn" class="btn primary" type="button">شروع چالش امروز ✨</button></div>
+      <div class="daily-status" id="dailyStatus" aria-live="polite"></div>
+    </section>
     <div class="actions">
       <button id="startBtn" class="btn primary" type="button" data-i18n="start"></button>
     </div>
@@ -358,6 +371,9 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   // Texts / متن‌ها / Texte
   // ------------------------------------------------------------------
 
+  const DAILY_KEY = "friendQuizDailyCompleted";
+  const DAILY_COUNT = 5;
+
   const COPY = {
     fa: {
       title: "کوییز علایق دوستت",
@@ -372,6 +388,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
       feature3: "مناسب موبایل",
       feature3sub: "دکمه‌ها و کیبورد",
       start: "شروع کوییز 🚀",
+      dailyTitle: "📅 چالش روزانه فرند کوییز", dailyDescription: "هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.", dailyCount: "۵ سؤال روزانه", dailyStart: "شروع چالش امروز ✨", dailyDone: "چالش امروز را کامل کردی! فردا برای سؤال‌های تازه برگرد.", dailyLabel: "چالش روزانه فرند کوییز",
       langTitle: "زبانت را انتخاب کن",
       langText: "با انتخاب زبان، همه‌ی متن‌های سایت عوض می‌شود. هر وقت خواستی از دکمه‌ی 🌐 بالای صفحه هم می‌توانی عوضش کنی.",
       soundLabel: "صدا روشن/خاموش",
@@ -416,6 +433,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
       feature3: "Mobile friendly",
       feature3sub: "Buttons & keyboard",
       start: "Start quiz 🚀",
+      dailyTitle: "📅 FriendQuiz Daily Challenge", dailyDescription: "Answer 5 selected questions every day. Everyone gets the same questions today; they change tomorrow.", dailyCount: "5 daily questions", dailyStart: "Start today’s challenge ✨", dailyDone: "You completed today’s challenge! Come back tomorrow for fresh questions.", dailyLabel: "FriendQuiz Daily Challenge",
       langTitle: "Choose your language",
       langText: "This changes every text on the site. You can switch any time with the 🌐 button at the top.",
       soundLabel: "Sound on/off",
@@ -460,6 +478,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
       feature3: "Für Handys optimiert",
       feature3sub: "Buttons & Tastatur",
       start: "Quiz starten 🚀",
+      dailyTitle: "📅 FriendQuiz Tages-Challenge", dailyDescription: "Beantworte jeden Tag 5 ausgewählte Fragen. Heute sind sie für alle gleich und morgen ändern sie sich.", dailyCount: "5 Tagesfragen", dailyStart: "Heutige Challenge starten ✨", dailyDone: "Du hast die heutige Challenge abgeschlossen! Komm morgen für neue Fragen zurück.", dailyLabel: "FriendQuiz Tages-Challenge",
       langTitle: "Wähle deine Sprache",
       langText: "Das ändert alle Texte der Seite. Mit dem 🌐-Button oben kannst du jederzeit wechseln.",
       soundLabel: "Ton an/aus",
@@ -657,16 +676,40 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   // Playing / بازی کردن / Spielen
   // ------------------------------------------------------------------
 
-  function builtinQuiz() {
+  function builtinQuiz(indices) {
     const langIndex = LANGS.indexOf(state.lang);
+    const sourceIndices = Array.isArray(indices) ? indices.slice() : BUILTIN.map((_, i) => i);
     return {
-      title: t("title"),
-      total: BUILTIN.length,
-      questions: BUILTIN.map((q) => ({
-        text: q[state.lang] || q.fa,
-        options: q.options.map((o) => o[langIndex] || o[0])
-      }))
+      title: state.active && state.active.daily ? t("dailyLabel") : t("title"),
+      total: sourceIndices.length, daily: !!(state.active && state.active.daily), sourceIndices,
+      questions: sourceIndices.map((sourceIndex) => {
+        const q = BUILTIN[sourceIndex];
+        return { text: q[state.lang] || q.fa, options: q.options.map((o) => o[langIndex] || o[0]) };
+      })
     };
+  }
+
+  function localDateKey() {
+    const d = new Date();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+
+  function dailyQuestionIndices() {
+    const key=localDateKey(); let seed=0;
+    for(let i=0;i<key.length;i++) seed=(seed*31+key.charCodeAt(i))>>>0;
+    const pool=BUILTIN.map((_,i)=>i);
+    for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+    return pool.slice(0,Math.min(DAILY_COUNT,pool.length));
+  }
+
+  function updateDailyPanel() {
+    const locale=state.lang==="fa"?"fa-IR":state.lang==="de"?"de-DE":"en-US";
+    $("dailyDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(new Date());
+    const done=store.get(DAILY_KEY)===localDateKey();
+    $("dailyTitle").textContent=t("dailyTitle"); $("dailyDescription").textContent=t("dailyDescription");
+    $("dailyQuestionCount").textContent=t("dailyCount"); $("dailyStartBtn").textContent=t("dailyStart");
+    $("dailyStartBtn").disabled=done; $("dailyStartBtn").style.opacity=done?".55":"1";
+    $("dailyStatus").textContent=done?t("dailyDone"):"";
   }
 
   function resetPlay() {
@@ -677,15 +720,21 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   }
 
   function startQuiz() {
+    state.active = { daily: false };
     state.active = builtinQuiz();
-    resetPlay();
-    show("quiz");
-    renderQuestion();
-    startTimer();
+    resetPlay(); show("quiz"); renderQuestion(); startTimer();
+  }
+
+  function startDailyQuiz() {
+    if(store.get(DAILY_KEY)===localDateKey()) return;
+    state.active={daily:true};
+    state.active=builtinQuiz(dailyQuestionIndices());
+    state.active.daily=true; state.active.title=t("dailyLabel");
+    resetPlay(); show("quiz"); renderQuestion(); startTimer();
   }
 
   function grade(index, choice) {
-    const correctIndex = builtinCorrect(index);
+    const correctIndex = builtinCorrect(state.active.sourceIndices ? state.active.sourceIndices[index] : index);
     return { correct: choice === correctIndex, correctIndex: correctIndex };
   }
 
@@ -824,6 +873,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
       startTimer();
     } else {
       stopTimer();
+      if(state.active.daily){store.set(DAILY_KEY,localDateKey());updateDailyPanel();}
       renderResult();
       show("result");
       if (resultTier(Math.round((state.score / state.active.total) * 100)).key === "m80" ||
@@ -1010,7 +1060,9 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 
     // Rebuild the open screen in the new language (answers are kept)
     if (state.screen === "quiz" || state.screen === "result") {
-      state.active = builtinQuiz();
+      const wasDaily=!!state.active.daily, indices=state.active.sourceIndices;
+      state.active=builtinQuiz(indices); state.active.daily=wasDaily;
+      if(wasDaily) state.active.title=t("dailyLabel");
       if (state.screen === "quiz") renderQuestion(); else renderResult();
     }
   }
@@ -1074,6 +1126,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", startQuiz);
+  $("dailyStartBtn").addEventListener("click", startDailyQuiz);
   $("nextBtn").addEventListener("click", nextQuestion);
   $("shareBtn").addEventListener("click", shareResult);
   $("makeCertificateBtn").addEventListener("click", drawCertificate);
@@ -1143,6 +1196,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   applyTheme();
   applyAccent();
   renderTexts();
+  updateDailyPanel();
   updateSoundBtn();
 
   if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
