@@ -1,1 +1,1 @@
-friendquiz.ir
+wwfriendquiz.ir
