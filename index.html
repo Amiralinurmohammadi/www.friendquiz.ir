@@ -76,6 +76,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 .footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;margin-top:14px}
 .footer a{color:var(--pink-dark);font-weight:800;text-decoration:none;unicode-bidi:isolate}
 .footer a:hover{text-decoration:underline}
+.coming-soon-btn{margin-inline-start:8px;padding:7px 12px;font-size:12px}
 .tool.off{opacity:.45}
 .timer-text{font-weight:900;font-variant-numeric:tabular-nums}
 .timer-text.low{color:var(--red)}
@@ -178,6 +179,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   <div class="footer">
     <span data-i18n="footer"></span>
     <a href="https://t.me/Amirali_Nurmohammadi" target="_blank" rel="noopener noreferrer" dir="ltr">@Amirali_Nurmohammadi</a>
+    <button id="comingSoonBtn" class="tool coming-soon-btn" type="button">امکانات جدید</button>
   </div>
 </div></main>
 
@@ -895,6 +897,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", startQuiz);
+  $("comingSoonBtn").addEventListener("click", () => toast("به‌زودی"));
   $("nextBtn").addEventListener("click", nextQuestion);
   $("shareBtn").addEventListener("click", shareResult);
   $("restartBtn").addEventListener("click", startQuiz);
