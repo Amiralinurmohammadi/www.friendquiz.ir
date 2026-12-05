@@ -463,6 +463,22 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   .next-row .btn{width:100%;min-width:0}
   .certificate-actions{grid-template-columns:1fr}
 }
+
+/* Playful Takbir burst button */
+.takbir-launch{position:fixed;left:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:900;font-size:15px;box-shadow:0 10px 28px rgba(90,35,130,.28);cursor:pointer;transition:transform .18s,filter .18s}
+.takbir-launch:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.takbir-launch:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.takbir-flash{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,230,90,.5),rgba(255,90,160,.18) 35%,transparent 68%)}
+.takbir-flash.go{animation:takbirFlash .65s ease-out}
+.takbir-word{position:fixed;left:50%;top:50%;z-index:61;pointer-events:none;transform:translate(-50%,-50%) scale(.2);opacity:0;color:#fff;font-size:clamp(34px,9vw,76px);font-weight:1000;text-shadow:0 5px 0 #9d174d,0 12px 35px rgba(0,0,0,.35);white-space:nowrap}
+.takbir-word.go{animation:takbirWord .95s cubic-bezier(.15,.8,.2,1) forwards}
+.takbir-spark{position:fixed;left:50%;top:50%;z-index:60;width:12px;height:12px;border-radius:3px;pointer-events:none;background:hsl(var(--hue),95%,62%);animation:takbirSpark .85s ease-out forwards}
+@keyframes takbirFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes takbirWord{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-8deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(3deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes takbirSpark{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(220deg) scale(.1)}}
+@media(max-width:600px){.takbir-launch{left:12px;bottom:12px;padding:12px 15px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.takbir-flash.go,.takbir-word.go,.takbir-spark{animation-duration:.01ms!important}}
+
 </style>
 </head>
 
@@ -1492,7 +1508,42 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   updateSoundBtn();
 
   if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
+
+  // Playful, decorative click burst (visual only)
+  const takbirLaunch = document.getElementById("takbirLaunch");
+  if (takbirLaunch) {
+    takbirLaunch.addEventListener("click", () => {
+      const flash = document.getElementById("takbirFlash");
+      const word = document.getElementById("takbirWord");
+      flash.classList.remove("go");
+      word.classList.remove("go");
+      void flash.offsetWidth;
+      flash.classList.add("go");
+      word.classList.add("go");
+      for (let i = 0; i < 26; i++) {
+        const spark = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 26;
+        const distance = 90 + Math.random() * 150;
+        spark.className = "takbir-spark";
+        spark.style.setProperty("--dx", (Math.cos(angle) * distance) + "px");
+        spark.style.setProperty("--dy", (Math.sin(angle) * distance) + "px");
+        spark.style.setProperty("--hue", String(Math.floor(Math.random() * 360)));
+        document.body.appendChild(spark);
+        spark.addEventListener("animationend", () => spark.remove(), {once:true});
+      }
+      window.setTimeout(() => {
+        flash.classList.remove("go");
+        word.classList.remove("go");
+      }, 1000);
+    });
+  }
+
 })();
 </script>
+
+<button class="takbir-launch" id="takbirLaunch" type="button">الله اکبر</button>
+<div class="takbir-flash" id="takbirFlash" aria-hidden="true"></div>
+<div class="takbir-word" id="takbirWord" aria-hidden="true">الله اکبر</div>
+
 </body>
 </html>
