@@ -614,6 +614,9 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* The intro screen is active by default; keep its editorial grid. */
+.screen.active.intro{display:grid}
 </style>
 </head>
 
@@ -911,7 +914,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     },
     de: {
       title: "Freundes-Interessen-Quiz",
-      subtitle: "Finde heraus, wie gut du die Interessen deines Freundes kennst 💗",
+      subtitle: "Finde heraus, wie gut du die Interessen deines Freundes kennst.",
       badge: "QUIZ • 10 FRAGEN",
       ready: "Wie gut kennst du deinen Freund?",
       intro: "Beantworte 10 Fragen über die Interessen deines Freundes. Am Ende siehst du deine Punktzahl und eine Übersicht.",
