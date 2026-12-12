@@ -467,6 +467,153 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
 
 
 
+
+/* FriendQuiz design system — clean editorial layout */
+:root{
+ --pink:#e85a8d;--pink-dark:#bd356b;--pink-soft:#fae7ef;
+ --bg:#f6f4f5;--card:#fff;--surface-2:#f8f5f7;--text:#241e24;--muted:#776d76;
+ --border:#e8e1e6;--panel-strong:#2a2028;--green:#16885a;--green-soft:#e3f5ec;
+ --red:#c8424a;--red-soft:#fae8e9;--shadow:0 18px 48px rgba(34,22,31,.065);--radius:26px;color-scheme:light
+}
+[data-theme="dark"]{
+ --bg:#151319;--card:#211d24;--surface-2:#29242c;--text:#f4eef3;--muted:#b7abb6;
+ --border:#403640;--panel-strong:#2a1e27;--green:#71d5a5;--green-soft:#1d382d;
+ --red:#ff8f96;--red-soft:#48282e;--shadow:0 20px 55px rgba(0,0,0,.24);color-scheme:dark
+}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,rgba(232,90,141,.075),transparent 34%);font-family:Vazirmatn,"IRANSansX","Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[data-theme="dark"] body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,rgba(232,90,141,.10),transparent 36%)}
+.app{padding:28px 24px 64px;justify-content:center}
+.container{width:min(1120px,100%);margin:0 auto}
+.toolbar{justify-content:flex-start;gap:8px;margin:0 0 24px;padding:0;width:auto;border:0;background:transparent;box-shadow:none}
+.tool{width:44px;height:44px;min-width:44px;padding:0;display:inline-grid;place-items:center;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(28,18,26,.025);transition:.18s}
+.tool:hover{background:var(--surface-2);border-color:var(--pink);transform:translateY(-1px)}
+.brand{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-areas:"mark copy";align-items:center;gap:0 15px;text-align:start;margin:0 0 28px}
+.brand-heart{grid-area:mark;width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--pink);color:#fff;font:900 17px Arial,sans-serif;letter-spacing:-1px;box-shadow:0 7px 18px rgba(189,53,107,.18);animation:none}
+.brand-copy{grid-area:copy;min-width:0}
+.brand-name{display:block;margin-bottom:1px;color:var(--pink-dark);font:900 10px/1.4 Arial,sans-serif;letter-spacing:2px}
+h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;letter-spacing:-.45px;text-shadow:none}
+.subtitle{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.card{width:100%;padding:clamp(24px,4.7vw,54px);color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:none}
+.intro{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);align-items:stretch;gap:38px;text-align:start}
+.hero-copy{align-self:center;min-width:0}
+.badge{display:inline-flex;align-items:center;padding:6px 11px;border:1px solid color-mix(in srgb,var(--pink) 22%,transparent);border-radius:8px;background:var(--pink-soft);color:var(--pink-dark);font-size:12px;font-weight:900;box-shadow:none}
+.intro h2{max-width:620px;margin:18px 0 12px;color:var(--text);font-size:clamp(32px,4.2vw,49px);font-weight:900;line-height:1.38;letter-spacing:-1.1px}
+.intro p{max-width:540px;margin:0 0 26px;color:var(--muted);font-size:15px;line-height:2.05}
+.actions{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:10px;width:100%;margin-top:22px}
+.btn{min-height:49px;padding:12px 21px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:12px;font-size:14px;font-weight:900;line-height:1.4;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;box-shadow:none}
+.btn:hover{transform:translateY(-1px)}
+.primary{color:#fff;background:var(--pink);box-shadow:0 5px 14px rgba(189,53,107,.16)}
+.primary:hover{background:var(--pink-dark);box-shadow:0 7px 18px rgba(189,53,107,.22)}
+.secondary{color:var(--text);background:var(--card);border:1px solid var(--border);box-shadow:none}
+.secondary:hover{background:var(--surface-2);border-color:var(--pink)}
+.daily-challenge{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:28px;color:#fff3f8;background:var(--panel-strong);border:1px solid rgba(255,255,255,.07);border-radius:21px;text-align:start;box-shadow:none}
+.daily-challenge:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;inset-inline-end:-105px;top:-115px;border:1px solid rgba(255,255,255,.10);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.018)}
+.daily-challenge .daily-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.daily-challenge h3{margin:0;font-size:20px;line-height:1.5;font-weight:900}
+.daily-tag{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:8px;color:#542039;background:#f9dce8;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:none}
+.daily-challenge p{position:relative;max-width:390px;margin:14px 0 24px;color:rgba(255,243,248,.72);font-size:13px;line-height:2}
+.daily-challenge .daily-top:nth-of-type(2){display:flex;flex-direction:column;align-items:stretch;gap:13px;margin-top:auto}
+.daily-date{color:rgba(255,243,248,.65);font-size:12px;font-weight:700}
+#dailyStartBtn{width:100%;min-width:0;white-space:normal;color:#fff;background:var(--pink);border-color:transparent;box-shadow:none}
+#dailyStartBtn:hover{background:#f06b9e}
+#dailyStartBtn:disabled{cursor:not-allowed;opacity:.5}
+.daily-status{min-height:18px;margin-top:12px;color:#f6b8cf;font-size:12px;font-weight:700;line-height:1.7}
+.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:700}
+.progress-top strong{color:var(--text);font-weight:900}
+.progress-track,.timer-track{width:100%;overflow:hidden;border-radius:99px;background:var(--surface-2)}
+.progress-track{height:8px}
+.progress-fill{width:10%;height:100%;border-radius:99px;background:var(--pink);transition:width .28s ease;box-shadow:none}
+.timer-track{height:4px;margin-top:8px}
+.timer-fill{width:100%;height:100%;border-radius:99px;background:var(--green);transition:width .12s linear,background .2s}
+.timer-fill.low{background:var(--red)}
+.timer-text{color:var(--muted);font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.timer-text.low{color:var(--red)}
+.question-title{margin:30px 0 8px;color:var(--text);font-size:clamp(23px,3vw,32px);font-weight:900;line-height:1.65}
+.question-note{margin:0 0 20px;color:var(--muted);font-size:13px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.option{position:relative;width:100%;min-height:76px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:start;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:14px;font-weight:800;line-height:1.7;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;box-shadow:none}
+.option:hover:not(:disabled){border-color:var(--pink);background:var(--surface-2);box-shadow:0 5px 15px rgba(189,53,107,.07);transform:translateY(-1px)}
+.option:disabled{cursor:default}
+.letter{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--pink-soft);color:var(--pink-dark);font:900 13px Arial,sans-serif}
+.option.correct{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.option.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.mark{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);font-size:21px;font-weight:900}
+.feedback{min-height:42px;margin-top:15px;padding:10px 13px;border-radius:11px;font-size:13px;font-weight:800;line-height:1.7}
+.feedback:empty{display:none}
+.feedback.ok{color:var(--green);background:var(--green-soft)}
+.feedback.no{color:var(--red);background:var(--red-soft)}
+.next-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px}
+.score-small{color:var(--muted);font-size:12px;font-weight:800}
+.next-row .btn{min-width:175px}
+.result{text-align:center}
+.result-heart{width:58px;height:58px;margin:0 auto 13px;display:grid;place-items:center;border-radius:18px;background:var(--pink-soft);font-size:30px;animation:none}
+.result h2{margin:0 0 5px;font-size:30px;font-weight:900}
+.result>p{margin:0;color:var(--muted);font-size:14px}
+.score-box{margin:24px 0;padding:24px;border:1px solid var(--border);border-radius:17px;background:var(--surface-2);box-shadow:none}
+.score-number{margin-top:4px;color:var(--pink-dark);font-size:clamp(38px,6vw,52px);font-weight:900;line-height:1.3}
+.result-message{margin-top:9px;color:var(--text);font-size:15px;font-weight:800;line-height:1.8}
+.interest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 24px;text-align:start}
+.interest{min-width:0;display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);box-shadow:none}
+.num{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--pink-soft);color:var(--pink-dark);font-size:12px;font-weight:900}
+.interest strong{display:block;color:var(--text);font-size:13px;line-height:1.7}
+.interest span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.7}
+.certificate-tools{margin:22px 0;padding:19px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);box-shadow:none}
+.certificate-tools h3{margin:0 0 5px;font-size:17px;font-weight:900}
+.certificate-tools p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.8}
+.certificate-preview{display:none;width:min(100%,420px);height:auto;margin:15px auto 0;border:1px solid var(--border);border-radius:13px;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.certificate-preview.visible{display:block}
+.certificate-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.certificate-actions .btn{flex:1 1 165px}
+.footer{margin:22px 0 13px;padding:0 8px;color:var(--muted);font-size:12px;line-height:1.9;text-align:center}
+.footer a{color:var(--pink-dark);font-weight:900;text-decoration:none;unicode-bidi:isolate}
+.seo-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 13px;padding:10px;border:1px solid var(--border);border-radius:13px;background:var(--card);box-shadow:none}
+.seo-nav a,.seo-content a{color:var(--pink-dark);font-weight:800;text-decoration:none}
+.seo-nav a{padding:7px 11px;border-radius:8px;font-size:12px;transition:background .16s}
+.seo-nav a:hover{background:var(--pink-soft);text-decoration:none}
+.seo-content{margin:13px 0;padding:clamp(19px,3.2vw,30px);border:1px solid var(--border);border-radius:17px;background:var(--card);color:var(--text);font-size:14px;line-height:2.05;box-shadow:none}
+.seo-content h3{margin:0 0 10px;color:var(--text);font-size:21px;font-weight:900;line-height:1.5}
+.seo-content h4{margin:17px 0 4px;color:var(--pink-dark);font-size:15px}
+.seo-content p{margin:8px 0;color:var(--muted)}
+.seo-content ol{padding-inline-start:23px;color:var(--muted)}
+.seo-content li{padding:3px 0}
+.faq-item{margin:10px 0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:none;transition:border-color .18s,background .18s}
+.faq-item[open]{border-color:var(--pink);background:var(--surface-2)}
+.faq-item summary{position:relative;list-style:none;cursor:pointer;user-select:none;padding:15px 48px 15px 15px;color:var(--text);font-size:14px;font-weight:900;line-height:1.8}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:before{content:"+";position:absolute;inset-inline-start:14px;top:50%;width:24px;height:24px;display:grid;place-items:center;transform:translateY(-50%);border-radius:7px;background:var(--pink-soft);color:var(--pink-dark);font:500 19px Arial,sans-serif}
+.faq-item[open] summary{color:var(--pink-dark)}
+.faq-item[open] summary:before{content:"−";background:var(--pink);color:#fff}
+.faq-answer{padding:0 16px 15px;animation:faqIn .2s ease}
+.faq-answer p{margin:0;color:var(--muted);font-size:13px;line-height:2}
+.toast{position:fixed;z-index:50;bottom:20px;left:50%;max-width:min(90vw,480px);padding:11px 16px;color:#fff;background:#2b2028;border:1px solid rgba(255,255,255,.1);border-radius:11px;box-shadow:0 8px 25px rgba(0,0,0,.18);text-align:center;font-size:13px;line-height:1.6;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.gate{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(18,13,18,.62)}
+.gate.show{display:grid}
+.gate-card{width:min(420px,100%);padding:30px 25px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:0 25px 75px rgba(0,0,0,.26);text-align:center}
+.gate-mark{width:48px;height:48px;margin:0 auto 13px;display:grid;place-items:center;border-radius:14px;background:var(--pink);color:#fff;font:900 14px Arial,sans-serif;letter-spacing:-.5px}
+.gate-card h2{margin:0 0 5px;font-size:22px;font-weight:900}
+.gate-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.lang-list{display:grid;gap:9px;margin-top:20px}
+.lang-btn{width:100%;min-height:49px;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--card);font-size:14px;font-weight:900;cursor:pointer}
+.lang-btn:hover,.lang-btn.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-dark)}
+@media(max-width:850px){.app{padding:22px 18px 50px}.intro{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:24px}.card{padding:28px}.daily-challenge{padding:22px;min-height:280px}.intro h2{font-size:clamp(29px,4vw,39px)}}
+@media(max-width:680px){
+ .app{padding:16px 13px 38px}.toolbar{gap:7px;margin-bottom:19px}.tool{width:42px;height:42px;min-width:42px;border-radius:11px}
+ .brand{grid-template-columns:51px minmax(0,1fr);gap:0 12px;margin-bottom:20px}.brand-heart{width:51px;height:51px;border-radius:14px;font-size:15px}
+ .brand-name{font-size:9px}h1{font-size:20px}.subtitle{font-size:12px}
+ .intro{grid-template-columns:minmax(0,1fr);gap:27px}.card{padding:21px;border-radius:20px}
+ .intro h2{margin-top:14px;font-size:clamp(30px,8vw,39px);line-height:1.4}.intro p{font-size:14px;margin-bottom:21px}
+ .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:18px}.actions .btn{width:100%;max-width:none}
+ .daily-challenge{min-height:0;padding:21px;border-radius:17px}.daily-challenge h3{font-size:18px}.daily-challenge p{margin:12px 0 20px}
+ .progress-top{flex-wrap:wrap;gap:6px 12px;font-size:12px}.question-title{margin-top:24px;font-size:23px}
+ .options,.interest-list{grid-template-columns:minmax(0,1fr)}.option{min-height:66px;padding:12px 13px}
+ .next-row{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.next-row .btn{width:100%;min-width:0}
+ .certificate-tools{padding:15px}.certificate-actions{display:grid;grid-template-columns:minmax(0,1fr)}.certificate-actions .btn{width:100%}
+ .seo-nav{justify-content:flex-start;gap:5px}.seo-nav a{padding:7px 9px}.seo-content{padding:18px;border-radius:14px}.seo-content h3{font-size:19px}
+ .faq-item summary{padding-top:13px;padding-bottom:13px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 
@@ -474,15 +621,6 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
 <noscript><p style="text-align:center;padding:24px;font-family:sans-serif">Please enable JavaScript · لطفاً جاوااسکریپت را فعال کنید · Bitte JavaScript aktivieren</p></noscript>
 <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
-<div class="hearts" aria-hidden="true">
-  <span class="heart" style="--left:4%;--size:20px;--duration:11s;--delay:0s">♥</span>
-  <span class="heart" style="--left:13%;--size:32px;--duration:13s;--delay:2s">♥</span>
-  <span class="heart" style="--left:23%;--size:18px;--duration:10s;--delay:4s">♥</span>
-  <span class="heart" style="--left:34%;--size:26px;--duration:14s;--delay:1s">♥</span>
-  <span class="heart" style="--left:56%;--size:34px;--duration:15s;--delay:3s">♥</span>
-  <span class="heart" style="--left:78%;--size:29px;--duration:13s;--delay:1.5s">♥</span>
-  <span class="heart" style="--left:90%;--size:18px;--duration:10s;--delay:4.5s">♥</span>
-</div>
 
 <main id="main-content" class="app" tabindex="-1"><div class="container">
   <div class="toolbar">
@@ -493,25 +631,36 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   </div>
 
   <header class="brand">
-    <div class="brand-heart" aria-hidden="true">💗</div>
-    <h1 data-i18n="title">کوییز علایق دوستت</h1>
-    <p class="subtitle" data-i18n="subtitle"></p>
-  </header>
+    <div class="brand-heart" aria-hidden="true">FQ</div>
+    <div class="brand-copy">
+      <span class="brand-name">FRIENDQUIZ</span>
+      <h1 data-i18n="title">کوییز علایق دوستت</h1>
+      <p class="subtitle" data-i18n="subtitle"></p>
+    </div>
+  </header>>
 
   <!-- Intro / صفحه‌ی اول / Startseite -->
   <section id="intro" class="screen active card intro">
-    <span class="badge" data-i18n="badge"></span>
-    <h2 data-i18n="ready">آماده‌ای شروع کنیم؟</h2>
-    <p data-i18n="intro"></p>
-    <section class="daily-challenge" aria-labelledby="dailyTitle">
-      <div class="daily-top"><h3 id="dailyTitle">چالش روزانه فرند کوییز</h3><span class="daily-tag" id="dailyQuestionCount">۵ سؤال روزانه</span></div>
-      <p id="dailyDescription">هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.</p>
-      <div class="daily-top"><span class="daily-date" id="dailyDate"></span><button id="dailyStartBtn" class="btn primary" type="button">شروع چالش امروز ✨</button></div>
-      <div class="daily-status" id="dailyStatus" aria-live="polite"></div>
-    </section>
-    <div class="actions">
-      <button id="startBtn" class="btn primary" type="button" data-i18n="start"></button>
+    <div class="hero-copy">
+      <span class="badge" data-i18n="badge"></span>
+      <h2 data-i18n="ready">چقدر دوستت رو می‌شناسی؟</h2>
+      <p data-i18n="intro"></p>
+      <div class="actions">
+        <button id="startBtn" class="btn primary" type="button" data-i18n="start"></button>
+      </div>
     </div>
+    <aside class="daily-challenge" aria-labelledby="dailyTitle">
+      <div class="daily-top">
+        <h3 id="dailyTitle">چالش روزانه فرند کوییز</h3>
+        <span class="daily-tag" id="dailyQuestionCount">۵ سؤال روزانه</span>
+      </div>
+      <p id="dailyDescription">هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.</p>
+      <div class="daily-top">
+        <span class="daily-date" id="dailyDate"></span>
+        <button id="dailyStartBtn" class="btn primary" type="button">شروع چالش امروز</button>
+      </div>
+      <div class="daily-status" id="dailyStatus" aria-live="polite"></div>
+    </aside>
   </section>
 
   <!-- Questions / سؤال‌ها / Fragen -->
@@ -595,7 +744,7 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
 
 <div id="langGate" class="gate">
   <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="langGateTitle">
-    <div style="font-size:34px" aria-hidden="true">🌐</div>
+    <div class="gate-mark" aria-hidden="true">FQ</div>
     <h2 id="langGateTitle" data-i18n="langTitle">زبانت را انتخاب کن</h2>
     <p data-i18n="langText"></p>
     <div id="langList" class="lang-list"></div>
@@ -622,7 +771,7 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   const SOUND_KEY = "friendQuizSound";   // "off" = muted
   const TIMER_KEY = "friendQuizTimer";   // "off" = no timer
 
-  const ACCENT = { pink: "#ff4f91", dark: "#d92f70", soft: "#ffe0ec", softDark: "#4a2637" };
+  const ACCENT = { pink: "#e85a8d", dark: "#bd356b", soft: "#fae7ef", softDark: "#432532" };
 
   // localStorage can throw (private mode, blocked cookies) -> never crash the app
   const store = {
@@ -672,9 +821,9 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   const COPY = {
     fa: {
       title: "کوییز علایق دوستت",
-      subtitle: "ببین دوستت را چقدر خوب می‌شناسی 💗",
+      subtitle: "یک آزمون کوتاه برای شناخت بهتر علایق دوستت.",
       badge: "کوییز • ۱۰ سؤال",
-      ready: "آماده‌ای شروع کنیم؟",
+      ready: "چقدر دوستت رو می‌شناسی؟",
       intro: "به ۱۰ سؤال درباره‌ی علایق دوستت جواب بده. در پایان امتیاز و خلاصه‌ی انتخاب‌ها را می‌بینی.",
       feature1: "۱۰ سؤال کوتاه",
       feature1sub: "سریع و سرگرم‌کننده",
@@ -683,7 +832,7 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
       feature3: "مناسب موبایل",
       feature3sub: "دکمه‌ها و کیبورد",
       start: "شروع کوییز",
-      dailyTitle: "📅 چالش روزانه فرند کوییز", dailyDescription: "هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.", dailyCount: "۵ سؤال روزانه", dailyStart: "شروع چالش امروز", dailyDone: "چالش امروز را کامل کردی! فردا برای سؤال‌های تازه برگرد.", dailyLabel: "چالش روزانه فرند کوییز",
+      dailyTitle: "چالش روزانه FriendQuiz", dailyDescription: "هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.", dailyCount: "۵ سؤال روزانه", dailyStart: "شروع چالش امروز", dailyDone: "چالش امروز را کامل کردی! فردا برای سؤال‌های تازه برگرد.", dailyLabel: "چالش روزانه فرند کوییز",
       langTitle: "زبانت را انتخاب کن",
       langText: "با انتخاب زبان، همه‌ی متن‌های سایت عوض می‌شود. هر وقت خواستی از دکمه‌ی 🌐 بالای صفحه هم می‌توانی عوضش کنی.",
       soundLabel: "صدا روشن/خاموش",
@@ -728,7 +877,7 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
       feature3: "Mobile friendly",
       feature3sub: "Buttons & keyboard",
       start: "Start quiz",
-      dailyTitle: "📅 FriendQuiz Daily Challenge", dailyDescription: "Answer 5 selected questions every day. Everyone gets the same questions today; they change tomorrow.", dailyCount: "5 daily questions", dailyStart: "Start today’s challenge", dailyDone: "You completed today’s challenge! Come back tomorrow for fresh questions.", dailyLabel: "FriendQuiz Daily Challenge",
+      dailyTitle: "FriendQuiz Daily Challenge", dailyDescription: "Answer 5 selected questions every day. Everyone gets the same questions today; they change tomorrow.", dailyCount: "5 daily questions", dailyStart: "Start today’s challenge", dailyDone: "You completed today’s challenge! Come back tomorrow for fresh questions.", dailyLabel: "FriendQuiz Daily Challenge",
       langTitle: "Choose your language",
       langText: "This changes every text on the site. You can switch any time with the 🌐 button at the top.",
       soundLabel: "Sound on/off",
@@ -773,7 +922,7 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
       feature3: "Für Handys optimiert",
       feature3sub: "Buttons & Tastatur",
       start: "Quiz starten",
-      dailyTitle: "📅 FriendQuiz Tages-Challenge", dailyDescription: "Beantworte jeden Tag 5 ausgewählte Fragen. Heute sind sie für alle gleich und morgen ändern sie sich.", dailyCount: "5 Tagesfragen", dailyStart: "Heutige Challenge starten", dailyDone: "Du hast die heutige Challenge abgeschlossen! Komm morgen für neue Fragen zurück.", dailyLabel: "FriendQuiz Tages-Challenge",
+      dailyTitle: "FriendQuiz Tages-Challenge", dailyDescription: "Beantworte jeden Tag 5 ausgewählte Fragen. Heute sind sie für alle gleich und morgen ändern sie sich.", dailyCount: "5 Tagesfragen", dailyStart: "Heutige Challenge starten", dailyDone: "Du hast die heutige Challenge abgeschlossen! Komm morgen für neue Fragen zurück.", dailyLabel: "FriendQuiz Tages-Challenge",
       langTitle: "Wähle deine Sprache",
       langText: "Das ändert alle Texte der Seite. Mit dem 🌐-Button oben kannst du jederzeit wechseln.",
       soundLabel: "Ton an/aus",
